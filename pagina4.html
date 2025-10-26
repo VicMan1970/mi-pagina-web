@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>La web de Víctor</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url('fondo.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      text-align: center;
+      padding: 50px;
+      transition: background-color 0.5s ease;
+    }
+    h1 {
+      color: #ffffff;
+      text-shadow: 2px 2px 4px #000;
+    }
+    p {
+      font-size: 18px;
+      color: #f0f0f0;
+      text-shadow: 1px 1px 2px #000;
+    }
+    img {
+      width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+      margin-top: 20px;
+    }
+    a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 20px;
+      background-color: #0078d4;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    a:hover {
+      background-color: #005a9e;
+    }
+    form {
+      margin-top: 40px;
+      background-color: rgba(255,255,255,0.8);
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+    input, textarea {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <h1>¡Hola, Víctor!</h1>
+  <p>Bienvenido a tu página web personalizada con fondo e imagen local.</p>
+
+  <img src="foto-victor.jpg" alt="Foto de Víctor">
+
+  <a href="https://www.microsoft.com" target="_blank">Visita Microsoft</a>
+
+  <form>
+    <h2>Formulario de contacto</h2>
+    <input type="text" placeholder="Tu nombre" required><br>
+    <input type="email" placeholder="Tu correo electrónico" required><br>
+    <textarea placeholder="Escribe tu mensaje aquí..." rows="5" required></textarea><br>
+    <button type="submit">Enviar</button>
+  </form>
+
+  <button onclick="cambiarFondo()">Cambiar color de fondo</button>
+
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <script>
+    function cambiarFondo() {
+      const colores = ['#e6f2ff', '#fff0f5', '#f0fff0', '#ffffe0', '#f5f5dc'];
+      const colorActual = document.body.style.backgroundColor;
+      let nuevoColor = colores[Math.floor(Math.random() * colores.length)];
+      while (nuevoColor === colorActual) {
+        nuevoColor = colores[Math.floor(Math.random() * colores.length)];
+      }
+      document.body.style.backgroundColor = nuevoColor;
+    }
+  </script>
+</body>
+</html>
